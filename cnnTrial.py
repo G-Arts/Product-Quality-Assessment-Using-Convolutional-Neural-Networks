@@ -15,9 +15,9 @@ transform = transforms.Compose([
 ])
 
 # Veri setleri
-train_dataset = datasets.ImageFolder(root=r"C:\Users\TRON PCH\Desktop\DATASET V2\train", transform=transform)
-val_dataset = datasets.ImageFolder(root=r"C:\Users\TRON PCH\Desktop\DATASET V2\val", transform=transform)
-test_dataset = datasets.ImageFolder(root=r"C:\Users\TRON PCH\Desktop\DATASET V2\test", transform=transform)
+train_dataset = datasets.ImageFolder(root=os.path.join(os.path.expanduser("~"), "Desktop", "DATASET V2", "train"), transform=transform)
+val_dataset = datasets.ImageFolder(root=os.path.join(os.path.expanduser("~"), "Desktop", "DATASET V2", "val"), transform=transform)
+test_dataset = datasets.ImageFolder(root=os.path.join(os.path.expanduser("~"), "Desktop", "DATASET V2", "test"), transform=transform)
 
 # Veri yükleyiciler
 train_loader = DataLoader(train_dataset, batch_size=32, shuffle=True)
@@ -115,7 +115,7 @@ print(f"Test Accuracy: {100 * correct / total:.2f}%")
 from PIL import Image
 
 # Tahmin edilecek resim yolu
-image_path = r"C:\Users\TRON PCH\Desktop\OutpKaynak\DENEME1.png"
+image_path = os.path.join(os.path.expanduser("~"), "Desktop", "OutpKaynak", "DENEME1.png")
 
 # Resmi yükle ve ön işlem uygula
 image = Image.open(image_path).convert("RGB")  # Resmi RGB formatına çevir
